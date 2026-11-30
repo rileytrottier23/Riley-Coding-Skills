@@ -2,6 +2,8 @@
 
 Newest first.
 
+- 2026-11-30 — Weekly tidy: marketplace descriptions no longer mention the removed `code-cowork-handoff`. 27 skills total.
+
 - 2026-11-30 — Re-synced vendored `antislop` 7f6a03d (v3.2.32) → 6437589 (v4.0.1): `antislop-copywriting`
   adds 23 patterns (chatbot openers, teaser reveals, mic-drop closers, knowledge-cutoff disclaimers and
   more), `antislop-human` documents a `check_contrast` MCP tool, and the depth skills' descriptions now say
