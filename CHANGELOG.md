@@ -2,6 +2,11 @@
 
 Newest first.
 
+- 2026-11-30 — Re-synced vendored `antislop` 7f6a03d (v3.2.32) → 6437589 (v4.0.1): `antislop-copywriting`
+  adds 23 patterns (chatbot openers, teaser reveals, mic-drop closers, knowledge-cutoff disclaimers and
+  more), `antislop-human` documents a `check_contrast` MCP tool, and the depth skills' descriptions now say
+  "Load with the core". 27 skills total.
+
 - 2026-11-25 — Added `vendored/phuryn-product-engineering/windows-agent-shell` (Paweł Huryn, MIT, upstream e7d9e7e) as the new `windows-agent-shell` plugin: Windows shell traps for coding agents. 27 skills total.
 
 - 2026-11-25 — Removed `mine/code-cowork-handoff` (Cowork is now part of the Claude app). Narrowed `using-superpowers` description to Claude Code coding sessions so it stops loading before every chat reply. 26 skills total.
