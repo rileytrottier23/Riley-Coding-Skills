@@ -2,6 +2,13 @@
 
 Newest first.
 
+- 2026-12-07 — Re-synced vendored `antislop` 6437589 (v4.0.1) → aff9f88 (v4.1.0): the core `antislop` skill
+  now loads only for UI, web, copy or code-comment work (not backend, data or infra tasks), and the Delivery
+  Gate allows a compact scoped report for small edits. Upstream added a seventh skill, `antislop-pixel`
+  (rebuild a page from a screenshot or link); it is not vendored here. `anthropic` ca45fc4 → c82f95b:
+  `claude-api` updated for Claude Fable 5.2, API version 2026-10-21 and new SDK guides; the other four
+  Anthropic skills are unchanged. 27 skills total.
+
 - 2026-11-30 — Weekly tidy: marketplace descriptions no longer mention the removed `code-cowork-handoff`. 27 skills total.
 
 - 2026-11-30 — Re-synced vendored `antislop` 7f6a03d (v3.2.32) → 6437589 (v4.0.1): `antislop-copywriting`

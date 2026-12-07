@@ -6,7 +6,7 @@
   },
   "metadata": {
     "description": "Riley's coding and engineering skills: first-party vibe-design loop, plus vendored collections for TDD, debugging, planning, code review, MCP building, frontend/webapp tooling, filtering generic AI output, and Windows shell traps.",
-    "version": "1.6.1"
+    "version": "1.6.2"
   },
   "plugins": [
     {
