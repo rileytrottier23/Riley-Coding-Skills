@@ -1,7 +1,7 @@
 # Anti Slop — Miqdad Badjuber
 
 Six skills from [miqdadbadjuber/anti-slop](https://github.com/miqdadbadjuber/anti-slop), by **Miqdad
-Badjuber**. Vendored at upstream `6437589` (v4.0.1), synced 2026-11-30.
+Badjuber**. Vendored at upstream `aff9f88` (v4.1.0), synced 2026-12-07.
 
 Anti Slop is a filter, not a style guide: 38 rules across three tiers that stop an AI coding agent from
 shipping generic output — bland UI, cliché copy, decorative comments — without dictating specific colors,
