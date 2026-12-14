@@ -2,6 +2,13 @@
 
 Newest first.
 
+- 2026-12-14 — Re-synced three vendored collections. `superpowers` 22f0b46 (v7.0.2) → 522986d (v7.1.0):
+  brainstorming asks fewer questions, small fixes go quicker, worktree cleanup is safer, and
+  subagent-driven-development adds a branch guard. The narrowed `using-superpowers` description (Claude Code
+  coding sessions only) was re-applied after the copy. `antislop` aff9f88 (v4.1.0) → 823aa67 (v4.1.1):
+  `antislop-ui` adds "Nested Boxes" and "Placebo Controls" patterns. `windows-agent-shell` e7d9e7e → 50b2873:
+  stopping a background gate script now kills the whole process tree. 27 skills total.
+
 - 2026-12-07 — Re-synced vendored `antislop` 6437589 (v4.0.1) → aff9f88 (v4.1.0): the core `antislop` skill
   now loads only for UI, web, copy or code-comment work (not backend, data or infra tasks), and the Delivery
   Gate allows a compact scoped report for small edits. Upstream added a seventh skill, `antislop-pixel`

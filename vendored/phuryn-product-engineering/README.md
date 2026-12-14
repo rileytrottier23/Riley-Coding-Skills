@@ -1,7 +1,7 @@
 # Product Engineering — Paweł Huryn
 
 One skill from [phuryn/product-engineering](https://github.com/phuryn/product-engineering), by **Paweł
-Huryn** (The Product Compass). Vendored at upstream `e7d9e7e`, synced 2026-11-25.
+Huryn** (The Product Compass). Vendored at upstream `50b2873`, synced 2026-12-14.
 
 ## What was and wasn't vendored
 
