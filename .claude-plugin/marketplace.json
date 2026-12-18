@@ -6,7 +6,7 @@
   },
   "metadata": {
     "description": "Riley's coding and engineering skills: first-party vibe-design loop, plus vendored collections for TDD, debugging, planning, code review, MCP building, frontend/webapp tooling, filtering generic AI output, and Windows shell traps.",
-    "version": "1.6.3"
+    "version": "1.7.0"
   },
   "plugins": [
     {
@@ -38,7 +38,7 @@
     },
     {
       "name": "antislop",
-      "description": "Miqdad Badjuber's anti-slop (MIT): a filter that stops AI coding agents from shipping generic UI, copy, and code comments, in 6 skills plus a mandatory delivery gate.",
+      "description": "Miqdad Badjuber's anti-slop (MIT): a filter that stops AI coding agents from shipping generic UI, copy, and code comments, in 7 skills plus a mandatory delivery gate. Includes antislop-pixel, which rebuilds a page from a screenshot, link or recording.",
       "source": "./",
       "strict": false,
       "skills": [
