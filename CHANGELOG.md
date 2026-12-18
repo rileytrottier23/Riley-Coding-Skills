@@ -2,6 +2,12 @@
 
 Newest first.
 
+- 2026-12-18 — Vendored `antislop-pixel`, upstream's seventh antislop skill, at the same pin as the other six
+  (823aa67, v4.1.1). It rebuilds a page 1:1 from a screenshot, live link or screen recording, or extracts a
+  measured `design.md` that `antislop-ui` can use. It needs free local tools only (Python with Playwright,
+  Pillow, NumPy, SciPy; optional ffmpeg and Tesseract), no API keys or paid services, so it runs in Claude
+  Code rather than the Claude app. Marketplace 1.6.3 → 1.7.0. 28 skills total.
+
 - 2026-12-14 — Re-synced three vendored collections. `superpowers` 22f0b46 (v7.0.2) → 522986d (v7.1.0):
   brainstorming asks fewer questions, small fixes go quicker, worktree cleanup is safer, and
   subagent-driven-development adds a branch guard. The narrowed `using-superpowers` description (Claude Code
