@@ -2,6 +2,12 @@
 
 Newest first.
 
+- 2026-12-21 — Re-synced vendored `antislop` 823aa67 (v4.1.1) → 39f240b (v4.1.4), all seven skills:
+  `antislop-code` flags changelog and excuse comments, `antislop-pixel`'s scripts get a round of bug fixes
+  (scroll coverage, colour parsing, empty inputs), and the contrast MCP server answers bad requests instead of
+  stopping. `windows-agent-shell` 50b2873 → 118c17b: rules reworded with the dated observations moved to the
+  receipts. 28 skills total.
+
 - 2026-12-18 — Vendored `antislop-pixel`, upstream's seventh antislop skill, at the same pin as the other six
   (823aa67, v4.1.1). It rebuilds a page 1:1 from a screenshot, live link or screen recording, or extracts a
   measured `design.md` that `antislop-ui` can use. It needs free local tools only (Python with Playwright,
