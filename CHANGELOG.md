@@ -2,6 +2,12 @@
 
 Newest first.
 
+- 2026-12-28 — Re-synced vendored `antislop` 39f240b (v4.1.4) → 52d3fb0 (v4.1.10): `antislop-human` and
+  `antislop-layoutmobile` tighten their accessibility and reflow checks, and `antislop-pixel` reuses browser
+  sessions and reference measurements, with more script fixes. `anthropic` c82f95b → 719bc4d: `claude-api`
+  covers Claude Opus 5.6, Claude Sonnet 5.6, async tools and new SDK guides; the other four Anthropic skills are
+  unchanged. 28 skills total.
+
 - 2026-12-21 — Re-synced vendored `antislop` 823aa67 (v4.1.1) → 39f240b (v4.1.4), all seven skills:
   `antislop-code` flags changelog and excuse comments, `antislop-pixel`'s scripts get a round of bug fixes
   (scroll coverage, colour parsing, empty inputs), and the contrast MCP server answers bad requests instead of
