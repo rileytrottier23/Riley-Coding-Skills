@@ -111,8 +111,29 @@ def strip_noise(html):
 
 
 def absolutize_html_attrs(html, base_url):
-    origin = "{0.scheme}://{0.netloc}".format(urllib.parse.urlsplit(base_url))
-    return re.sub(r'(\b(?:href|src)=["\'])/([^/"\'])', rf'\1{origin}/\2', html)
+    def absolute(url):
+        # A bare #fragment stays local, and data:, mailto: or https: is already complete.
+        try:
+            local = not url or url.startswith("#") or urllib.parse.urlsplit(url).scheme
+            return url if local else urllib.parse.urljoin(base_url, url)
+        except ValueError:
+            return url
+
+    def sub_attr(m):
+        name, quote, value = m.group(1), m.group(2), html_unescape(m.group(3))
+        if name == "srcset":
+            full = re.sub(r"((?:[^\s,]\S*)?[^\s,])((?:\s+[^\s,]+)*\s*(?:,|$))",
+                          lambda c: absolute(c.group(1)) + c.group(2), value)
+        else:
+            full = absolute(value.strip())
+        return m.group(0) if full == value else f"{name}={quote}{html_escape(full)}{quote}"
+
+    # Only inside tags, so a code sample shown on the page keeps its text.
+    return re.sub(
+        r"""<[a-z](?:"[^"]*"|'[^']*'|[^>"'])*>""",
+        lambda t: re.sub(r"""\b(href|srcset|src)=(["'])(.*?)\2""", sub_attr, t.group(0), flags=re.S),
+        html, flags=re.I,
+    )
 
 
 def replace_logos_and_media(html, by_id, logos, placeholders):
@@ -390,12 +411,19 @@ def match_base_to_state(base_els, st_els):
     return mapping
 
 
+def media_ids(elements):
+    logos = {el["id"] for el in elements if el.get("isLogo") and el["box"]["w"] > 0 and el["box"]["h"] > 0}
+    placeholders = {el["id"] for el in elements if el.get("isImage") and el["id"] not in logos
+                    and el["box"]["w"] * el["box"]["h"] > PHOTO_AREA}
+    return logos, placeholders
+
+
 def compute_masks(elements, logos, placeholders, dsf):
     masks = []
     for el in elements:
         if el["id"] in logos or el["id"] in placeholders:
             b = el["box"]
-            if b["w"] <= 0 or b["h"] <= 0 or b["x"] + b["w"] <= 0:
+            if b["w"] <= 0 or b["h"] <= 0 or b["x"] + b["w"] <= 0 or b["y"] + b["h"] <= 0:
                 continue
             masks.append({
                 "name": f"{'logo' if el['id'] in logos else 'placeholder'}-{el['id']}",
@@ -425,12 +453,11 @@ def main():
     sheets_path = work / "stylesheets.json"
     cached_css = json.loads(sheets_path.read_text(encoding="utf-8-sig")) if sheets_path.exists() else {}
     dsf = float(dump.get("viewport", {}).get("dsf", 1.0))
-    base_url = dump["url"]
+    base_url = (dump.get("meta") or {}).get("baseURI") or dump["url"]
     els = dump["elements"]
     by_id = {el["id"]: el for el in els}
 
-    logos = {el["id"] for el in els if el.get("isLogo") and el["box"]["w"] > 0 and el["box"]["h"] > 0}
-    placeholders = {el["id"] for el in els if el.get("isImage") and el["id"] not in logos and el["box"]["w"] * el["box"]["h"] > PHOTO_AREA}
+    logos, placeholders = media_ids(els)
 
     cleaned = strip_noise(dom_html)
     head_part, body_part = cleaned.split("</head>", 1)
@@ -545,8 +572,10 @@ def main():
                 if new_frags:
                     portal_html_blocks.append(f'<div class="px-portal" data-portal="{cls_name}">{"".join(new_frags)}</div>')
             css_parts.append("\n".join(st_css))
+            st_logos, st_placeholders = media_ids(st_els)
+            st_masks = compute_masks(st_els, st_logos, st_placeholders, dsf)
             st_masks_path = safe_work_path(work, f"{st_name}-masks.json")
-            st_masks_path.write_text(json.dumps(masks, indent=1), encoding="utf-8")
+            st_masks_path.write_text(json.dumps(st_masks, indent=1), encoding="utf-8")
             st_ref = safe_work_path(work, st_data.get("screenshot") or f"{st_name}.png")
             targets.append({
                 "name": st_name,

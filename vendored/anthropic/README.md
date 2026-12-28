@@ -1,8 +1,8 @@
 # Anthropic example skills (engineering)
 
 Vendored from [anthropics/skills](https://github.com/anthropics/skills) at commit
-[`c82f95b`](https://github.com/anthropics/skills/tree/c82f95bc9d46711013adb11f692bcd915f559ce0),
-synced 2026-12-07 (claude-api only; the other four unchanged since ca45fc4). **Not my work** — pinned here so the versions I actually run are diffable, and kept
+[`719bc4d`](https://github.com/anthropics/skills/tree/719bc4d770751e89b8937629f83a2f87bcdef070),
+synced 2026-12-28 (claude-api only; the other four unchanged since ca45fc4). **Not my work** — pinned here so the versions I actually run are diffable, and kept
 under their original license.
 
 Each is a **folder** — `SKILL.md` plus scripts, references, and assets, and its own `LICENSE.txt`.
